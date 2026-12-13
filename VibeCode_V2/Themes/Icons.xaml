@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Geometry x:Key="IconCheck">M2,8 L6,12 L14,3</Geometry>
+    <Geometry x:Key="IconFlame">M8,1 C7,4 3,5 3,10 C3,13 5,15 8,15 C12,15 14,12 13,9 C13,6 11,5 10,3 C10,6 9,7 8,8 C8,6 8,3 8,1 Z M8,10 C7,11 6,12 7,14 C9,15 11,13 10,11 C10,10 9,9 9,8 C9,9 8,10 8,10 Z</Geometry>
+    <Geometry x:Key="IconCoin">M8,1 C12,1 15,3 15,8 C15,13 12,15 8,15 C4,15 1,13 1,8 C1,3 4,1 8,1 Z M8,4 L8,12 M10,5.5 C9,4.5 6,4.5 6,6 C6,7.5 10,7 10,9 C10,11 7,11.5 5.5,10</Geometry>
+    <Geometry x:Key="IconTrophy">M4,2 L12,2 L12,6 C12,9 10,11 8,11 C6,11 4,9 4,6 Z M8,11 L8,14 M5,15 L11,15 M4,4 L1,4 L1,6 C1,8 2,9 5,9 M12,4 L15,4 L15,6 C15,8 14,9 11,9</Geometry>
+    <Geometry x:Key="IconShop">M2,7 L3,2 L13,2 L14,7 M2,7 C2,9 5,9 5,7 C5,9 8,9 8,7 C8,9 11,9 11,7 C11,9 14,9 14,7 M3,8 L3,14 L13,14 L13,8 M6,14 L6,10 L10,10 L10,14</Geometry>
+    <Geometry x:Key="IconChart">M2,14 L2,2 M2,14 L14,14 M4,11 L7,8 L9,10 L14,4 M11,4 L14,4 L14,7</Geometry>
+    <Geometry x:Key="IconList">M6,3 L14,3 M6,8 L14,8 M6,13 L14,13 M2,3 L3,3 M2,8 L3,8 M2,13 L3,13</Geometry>
+    <Geometry x:Key="IconPalette">M8,1 C4,1 1,4 1,8 C1,12 4,15 8,15 L9,15 C10,15 11,14 11,13 C11,12 10,11 10,10 C10,9 11,8 12,8 L14,8 C15,8 15,7 15,6 C14,3 11,1 8,1 Z M5,5 L5,5 M8,4 L8,4 M11,5 L11,5</Geometry>
+    <Geometry x:Key="IconPlus">M8,2 L8,14 M2,8 L14,8</Geometry>
+    <Geometry x:Key="IconTrash">M2,4 L14,4 M6,4 L6,2 L10,2 L10,4 M4,5 L5,14 L11,14 L12,5 M7,7 L7,12 M9,7 L9,12</Geometry>
+    <Geometry x:Key="IconSettings">M8,5 A3,3 0 1 0 8,11 A3,3 0 1 0 8,5 M8,1 L9,1 L10,3 L12,4 L14,3 L15,5 L13,7 L13,9 L15,11 L14,13 L12,12 L10,13 L9,15 L7,15 L6,13 L4,12 L2,13 L1,11 L3,9 L3,7 L1,5 L2,3 L4,4 L6,3 L7,1 Z</Geometry>
+    <Geometry x:Key="IconChevronDown">M3,6 L8,11 L13,6</Geometry>
+    <Geometry x:Key="IconUndo">M6,4 L2,8 L6,12 M2,8 L9,8 C12,8 14,10 14,13</Geometry>
+    <Geometry x:Key="IconEdit">M3,12 L4,9 L11,2 L14,5 L7,12 Z M3,12 L7,12 M10,3 L13,6</Geometry>
+    <Geometry x:Key="SpeechPointer">M0,8 L8,0 L16,8 Z</Geometry>
+</ResourceDictionary>

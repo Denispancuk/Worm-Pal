@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<UserControl x:Class="VibeCode_V2.Views.AchievementsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource CardStyle}">
+        <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Досягнення" Style="{StaticResource SectionTitle}" /><TextBlock Text="{Binding AchievementHeader}" Style="{StaticResource CaptionText}" Margin="0,4,0,0" /></StackPanel>
+                <ProgressBar Grid.Column="1" Width="140" Maximum="{Binding AchievementProgressMaximum, Mode=OneWay}" Value="{Binding AchievementProgress, Mode=OneWay}" VerticalAlignment="Center" />
+            </Grid>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <ListBox ItemsSource="{Binding AchievementCards}" SelectedItem="{Binding SelectedAchievement}" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ListBox.ItemsPanel>
+                    <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="Padding" Value="0" /><Setter Property="Margin" Value="0" /><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter /></ControlTemplate></Setter.Value></Setter></Style></ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="210" MinHeight="132" Background="{DynamicResource ElevatedBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,10,10">
+                                <Grid>
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconTrophy}" Stroke="{DynamicResource GoldBrush}" StrokeThickness="1.5" Width="18" Height="18" Stretch="Uniform" />
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource BodyText}" FontWeight="SemiBold" Margin="8,0,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Row="1" Text="{Binding Description}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,10,0,8" />
+                                    <StackPanel Grid.Row="2">
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><ProgressBar Maximum="{Binding Goal, Mode=OneWay}" Value="{Binding Progress, Mode=OneWay}" /><TextBlock Grid.Column="1" Text="{Binding Progress, StringFormat={}{0}}" Style="{StaticResource CaptionText}" Margin="8,0,0,0" /></Grid>
+                                        <TextBlock Text="{Binding UnlockedAt, StringFormat=Отримано {0:dd.MM.yyyy}}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource GoldBrush}" Margin="0,6,0,0" Visibility="{Binding IsUnlocked, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </ScrollViewer>
+            <TextBlock Grid.Row="2" Text="{Binding SelectedAchievement.Description}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,12,0,0" TextWrapping="Wrap" />
+        </Grid>
+    </Border>
+</UserControl>

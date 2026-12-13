@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<UserControl x:Class="VibeCode_V2.Views.StatisticsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:VibeCode_V2.Controls">
+    <Border Style="{StaticResource CardStyle}">
+        <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Статистика" Style="{StaticResource SectionTitle}" /><TextBlock Text="Історія щоденного прогресу" Style="{StaticResource CaptionText}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" /></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="7 днів" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding SetStatisticsRangeCommand}" CommandParameter="7" Margin="0,0,6,0" />
+                    <Button Content="30 днів" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding SetStatisticsRangeCommand}" CommandParameter="30" Margin="0,0,6,0" />
+                    <Button Content="90 днів" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding SetStatisticsRangeCommand}" CommandParameter="90" />
+                </StackPanel>
+            </Grid>
+            <UniformGrid Grid.Row="1" Columns="5" Margin="0,0,0,14">
+                <Border Background="{DynamicResource ElevatedBrush}" CornerRadius="8" Padding="10" Margin="0,0,6,0"><StackPanel><TextBlock Text="{Binding Statistics.TotalCompleted}" Style="{StaticResource SectionTitle}" /><TextBlock Text="Виконано" Style="{StaticResource CaptionText}" /></StackPanel></Border>
+                <Border Background="{DynamicResource ElevatedBrush}" CornerRadius="8" Padding="10" Margin="3,0"><StackPanel><TextBlock Text="{Binding Statistics.CurrentStreak}" Style="{StaticResource SectionTitle}" /><TextBlock Text="Серія" Style="{StaticResource CaptionText}" /></StackPanel></Border>
+                <Border Background="{DynamicResource ElevatedBrush}" CornerRadius="8" Padding="10" Margin="3,0"><StackPanel><TextBlock Text="{Binding Statistics.BestStreak}" Style="{StaticResource SectionTitle}" /><TextBlock Text="Рекорд" Style="{StaticResource CaptionText}" /></StackPanel></Border>
+                <Border Background="{DynamicResource ElevatedBrush}" CornerRadius="8" Padding="10" Margin="3,0"><StackPanel><TextBlock Text="{Binding Statistics.TotalExperience}" Style="{StaticResource SectionTitle}" /><TextBlock Text="XP" Style="{StaticResource CaptionText}" /></StackPanel></Border>
+                <Border Background="{DynamicResource ElevatedBrush}" CornerRadius="8" Padding="10" Margin="6,0,0,0"><StackPanel><TextBlock Text="{Binding Statistics.ActiveDays}" Style="{StaticResource SectionTitle}" /><TextBlock Text="Активні дні" Style="{StaticResource CaptionText}" /></StackPanel></Border>
+            </UniformGrid>
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Виконання за період" Style="{StaticResource BodyText}" Margin="0,0,0,8" />
+                    <controls:ActivityChart Data="{Binding Statistics.DailyCounts}" Height="170" />
+                    <TextBlock Text="Активність за 12 тижнів" Style="{StaticResource BodyText}" Margin="0,18,0,8" />
+                    <controls:ActivityHeatmap Data="{Binding Statistics.HeatmapCounts}" Height="94" />
+                    <TextBlock Text="За категоріями" Style="{StaticResource BodyText}" Margin="0,18,0,8" />
+                    <ItemsControl ItemsSource="{Binding Statistics.CategoryCounts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /><ColumnDefinition Width="32" /></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Category}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                                    <ProgressBar Grid.Column="1" Maximum="{Binding DataContext.MaximumCategoryCount, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=OneWay}" Value="{Binding Count, Mode=OneWay}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Count}" Style="{StaticResource CaptionText}" HorizontalAlignment="Right" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+            <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0" Visibility="{Binding HasStatistics, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                <Path Data="{StaticResource IconChart}" Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.5" Width="18" Height="18" Stretch="Uniform" />
+                <TextBlock Text="Дані з’являться після виконання справ." Style="{StaticResource CaptionText}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="8,0,0,0" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

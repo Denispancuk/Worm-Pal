@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib">
+    <system:String x:Key="AppTitle">Хробак-Друг</system:String>
+    <system:String x:Key="AppSubtitle">Щоденний прогрес</system:String>
+    <system:String x:Key="ThemeTooltip">Змінити тему</system:String>
+    <system:String x:Key="LevelCaption">Рівень</system:String>
+    <system:String x:Key="ExperienceCaption">Досвід</system:String>
+    <system:String x:Key="StreakCaption">Серія днів</system:String>
+    <system:String x:Key="CoinsCaption">Монети</system:String>
+    <system:String x:Key="TasksTitle">Справи на сьогодні</system:String>
+    <system:String x:Key="NewTaskPlaceholder">Нова справа</system:String>
+    <system:String x:Key="AddTask">Додати справу</system:String>
+    <system:String x:Key="CompletedTask">Виконано</system:String>
+    <system:String x:Key="ActiveTask">Позначити виконаною</system:String>
+    <system:String x:Key="TaskCategory">Категорія</system:String>
+    <system:String x:Key="TasksNavigation">Справи</system:String>
+    <system:String x:Key="AchievementsNavigation">Досягнення</system:String>
+    <system:String x:Key="ShopNavigation">Крамниця</system:String>
+    <system:String x:Key="StatisticsNavigation">Статистика</system:String>
+    <system:String x:Key="ExperienceReward">10 XP</system:String>
+    <system:String x:Key="CoinReward">+2</system:String>
+    <system:String x:Key="NextLevelCaption">Наступний рівень</system:String>
+</ResourceDictionary>
